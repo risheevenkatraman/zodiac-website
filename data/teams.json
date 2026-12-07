@@ -4,53 +4,62 @@
     "name": "Zodiac",
     "game": "Overwatch",
     "image": "assets/uploads/zodiac-logo.png",
-    "eyebrow": "Overwatch · Flagship team",
+    "eyebrow": "Overwatch | Flagship",
     "description": "Our new flagship Overwatch roster will be announced soon.",
-    "title": "Zodiac — Overwatch | Zodiac Esports"
+    "title": "Zodiac â€” Overwatch | Zodiac Esports"
   },
   {
     "page": "teams/overwatch-team2.html",
     "name": "Piggies",
     "game": "Overwatch",
     "image": "assets/uploads/piggies-logo.png",
-    "eyebrow": "Overwatch · Academy team",
+    "eyebrow": "Overwatch | Academy",
     "description": "Our development roster and next generation of talent.",
-    "title": "Piggies — Overwatch | Zodiac Esports"
-  },
-  {
-    "page": "teams/overwatch-team4.html",
-    "name": "Goats",
-    "game": "Overwatch",
-    "image": "assets/uploads/goats-logo.png",
-    "eyebrow": "Overwatch · Academy team",
-    "description": "An ambitious academy roster making its mark.",
-    "title": "Goats — Overwatch | Zodiac Esports"
+    "title": "Piggies â€” Overwatch | Zodiac Esports"
   },
   {
     "page": "teams/overwatch-team5.html",
     "name": "Monkeys",
     "game": "Overwatch",
     "image": "assets/uploads/monkey-logo.png",
-    "eyebrow": "Overwatch · Academy team",
-    "description": "The Monkeys academy roster is coming soon.",
-    "title": "Monkeys — Overwatch | Zodiac Esports"
+    "eyebrow": "Overwatch | Academy",
+    "description": "Meet our Monkeys Overwatch academy roster.",
+    "title": "Monkeys â€” Overwatch | Zodiac Esports"
   },
   {
     "page": "teams/valorant-team1.html",
     "name": "Zodiac",
     "game": "VALORANT",
     "image": "assets/uploads/zodiac-logo.png",
-    "eyebrow": "VALORANT · Flagship team",
+    "eyebrow": "VALORANT | Flagship",
     "description": "Our flagship competitive VALORANT roster.",
-    "title": "Zodiac — VALORANT | Zodiac Esports"
+    "title": "Zodiac â€” VALORANT | Zodiac Esports"
   },
   {
     "page": "teams/valorant-team3.html",
     "name": "Dragons",
     "game": "VALORANT",
     "image": "assets/uploads/dragons-logo.svg",
-    "eyebrow": "VALORANT · Game Changers",
+    "eyebrow": "VALORANT | Game Changers",
     "description": "Our VALORANT Game Changers team.",
-    "title": "Dragons — VALORANT Game Changers | Zodiac Esports"
+    "title": "Dragons â€” VALORANT Game Changers | Zodiac Esports"
+  },
+  {
+    "page": "teams/valorant-snakes.html",
+    "name": "Zodiac Snakes",
+    "game": "VALORANT",
+    "image": "assets/uploads/snakes-logo.png",
+    "eyebrow": "VALORANT | Academy",
+    "description": "Our VALORANT academy team. Roster reveal coming soon.",
+    "title": "Zodiac Snakes ? VALORANT Academy | Zodiac Esports"
+  },
+  {
+    "page": "teams/overwatch-stallions.html",
+    "name": "Zodiac Stallions",
+    "game": "Overwatch",
+    "image": "assets/uploads/stallions-logo.png",
+    "eyebrow": "Overwatch | Masters",
+    "description": "Our Overwatch masters team. Roster reveal coming soon.",
+    "title": "Zodiac Stallions ? Overwatch Masters | Zodiac Esports"
   }
 ]

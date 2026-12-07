@@ -11,16 +11,6 @@
     "schedule_url": "https://www.faceit.com/en/teams/c34ba98e-8985-4140-903a-82ecacdf1485/leagues"
   },
   {
-    "team": "Goats",
-    "reference_match_id": "1-90338cf6-7787-4a96-91ef-1406237790b6",
-    "game": "Overwatch",
-    "provider": "faceit",
-    "season": 10,
-    "timezone": "America/New_York",
-    "team_id": "7c018bc3-1780-408c-ae44-5daf879f22a4",
-    "schedule_url": "https://www.faceit.com/en/teams/7c018bc3-1780-408c-ae44-5daf879f22a4/leagues"
-  },
-  {
     "team": "Ox",
     "reference_match_id": "1-e8bd2a02-75bb-42fd-83e7-8379b4608e96",
     "game": "Overwatch",

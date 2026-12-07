@@ -1,29 +1,11 @@
 """Browser regression checks against the React static export; build first."""
-import functools
 import json
-import os
-import threading
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
-from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
-ROOT = Path(__file__).resolve().parents[1]
+from browser_support import ROOT, start_export_server, stop_export_server
 
 
-class QuietHandler(SimpleHTTPRequestHandler):
-    def log_message(self, *args):
-        pass
-
-    def copyfile(self, source, outputfile):
-        try:
-            super().copyfile(source, outputfile)
-        except (ConnectionAbortedError, ConnectionResetError, BrokenPipeError):
-            pass
-
-
-server = ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(QuietHandler, directory=str(ROOT / 'out')))
-threading.Thread(target=server.serve_forever, daemon=True).start()
-base = os.environ.get('ZODIAC_TEST_URL', f'http://127.0.0.1:{server.server_port}')
+server, base = start_export_server()
 teams = json.loads((ROOT / 'data/players.json').read_text(encoding='utf-8'))
 try:
     with sync_playwright() as p:
@@ -85,5 +67,4 @@ try:
         browser.close()
         print('React browser checks passed: client navigation, inline profiles, partner selection, commerce formation, reduced motion, legacy URLs, and no-JavaScript profiles.')
 finally:
-    server.shutdown()
-    server.server_close()
+    stop_export_server(server)

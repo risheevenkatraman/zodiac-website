@@ -1,33 +1,13 @@
 """Check public layouts and homepage content using Playwright and Microsoft Edge."""
-import functools
 import json
-import threading
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
-from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / 'out'
+from browser_support import ROOT, OUTPUT, start_export_server, stop_export_server
 site = json.loads((ROOT / 'data/site.json').read_text(encoding='utf-8'))
 
 
-class QuietHandler(SimpleHTTPRequestHandler):
-    def log_message(self, *args):
-        pass
-
-    def copyfile(self, source, outputfile):
-        try:
-            super().copyfile(source, outputfile)
-        except (ConnectionAbortedError, BrokenPipeError, ConnectionResetError):
-            pass  # Navigation can cancel in-flight image responses.
-
-
-server = ThreadingHTTPServer(
-    ('127.0.0.1', 0), functools.partial(QuietHandler, directory=str(OUTPUT))
-)
-threading.Thread(target=server.serve_forever, daemon=True).start()
-base = f'http://127.0.0.1:{server.server_port}'
+server, base = start_export_server()
 pages = [path for path in OUTPUT.glob('*.html') if path.name != '404.html'] + [
     path for folder in ('teams', 'players', 'staff')
     for path in (OUTPUT / folder).glob('*.html')
@@ -82,11 +62,14 @@ try:
         static_page.goto(base + '/teams/overwatch-team2.html')
         static_page.locator('.star-label').first.click()
         assert '/players/player-' in static_page.url
-        page.goto(base + '/teams/valorant-team1.html')
-        assert page.locator('.star-label').count() == 0
-        assert page.locator('.constellation-empty').is_visible()
+        rosters = json.loads((ROOT / 'data/players.json').read_text(encoding='utf-8'))
+        populated = {team['page'] for team in rosters if team['players']}
+        for team in json.loads((ROOT / 'data/teams.json').read_text(encoding='utf-8')):
+            if team['page'] not in populated:
+                page.goto(base + '/' + team['page'])
+                assert page.locator('.star-label').count() == 0
+                assert page.locator('.constellation-empty').is_visible()
         browser.close()
         print(f'Design checks passed: {len(pages)} pages at 320, 390, and 1440px; homepage content, links, fallback, and reduced motion.')
 finally:
-    server.shutdown()
-    server.server_close()
+    stop_export_server(server)

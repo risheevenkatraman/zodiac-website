@@ -143,151 +143,115 @@
     ]
   },
   {
-    "page": "teams/overwatch-team4.html",
-    "name": "Goats",
+    "page": "teams/overwatch-team5.html",
+    "name": "Monkeys",
     "game": "Overwatch",
     "players": [
       {
-        "id": "overwatch-team4-thena",
-        "name": "thena",
+        "id": "overwatch-team5-zexo2k",
+        "name": "Zexo2k",
+        "role": "Support",
+        "introduction": "My name is zexo2k, i am the resident unc fsup player for monkies. I enjoy playing the game very much",
+        "socials": [
+          {
+            "label": "Twitch",
+            "url": "https://www.twitch.tv/zexo2k"
+          },
+          {
+            "label": "X/Twitter",
+            "url": "https://x.com/zexo2k"
+          }
+        ],
+        "signature": {
+          "name": "Ana",
+          "image": "assets/uploads/Ana_Hero.webp"
+        },
+        "image": "assets/uploads/zexo-pfp.jpg"
+      },
+      {
+        "id": "overwatch-team5-flex",
+        "name": "Flex",
         "role": "Tank",
-        "introduction": "Tank on Goats",
+        "introduction": "Dominant force of nature bestowing his vast power to the tank role for the greater good",
         "socials": [
           {
             "label": "X/Twitter",
-            "url": "https://x.com/thena_ow?s=20"
-          },
-          {
-            "label": "Twitch",
-            "url": "https://www.twitch.tv/thena_01"
-          }
-        ],
-        "signature": {
-          "name": "Sigma",
-          "image": "assets/uploads/Icon-Sigma.webp"
-        },
-        "image": "assets/uploads/thena-pfp.png"
-      },
-      {
-        "id": "overwatch-team4-nahj1x",
-        "name": "Nahj1x",
-        "role": "Damage",
-        "introduction": "Hsdps. I make clipdumps and stream occasionally. Have you ever seen nahj and thanos in the same room…",
-        "socials": [
-          {
-            "label": "X/Twitter",
-            "url": "https://x.com/nahj1x?s=20"
-          },
-          {
-            "label": "Twitch",
-            "url": "https://www.twitch.tv/nahj1x"
+            "url": "https://x.com/SFlexorcist"
           },
           {
             "label": "YouTube",
-            "url": "https://www.youtube.com/@nahj1x"
+            "url": "https://www.youtube.com/@sflexorcist7791"
+          },
+          {
+            "label": "Instagram",
+            "url": "https://www.instagram.com/miserysave"
+          },
+          {
+            "label": "TikTok",
+            "url": "https://www.tiktok.com/@sflexorcist"
           }
         ],
         "signature": {
-          "name": "Sojourn",
-          "image": "assets/uploads/icon-sojourn.webp"
+          "name": "Winston",
+          "image": "assets/uploads/Icon-Winston.webp"
         },
-        "image": "assets/uploads/nahj1x-pfp.jpeg"
+        "image": "assets/uploads/flex-pfp.jpg"
       },
       {
-        "id": "overwatch-team4-hara",
-        "name": "hara",
+        "id": "overwatch-team5-sterly",
+        "name": "Sterly",
         "role": "Damage",
-        "introduction": "FDPS no brain mechanics only player. I love tracer overwatch and making/watching clipdumps on youtube :D ",
+        "introduction": "Hello, I am Sterly. I am Viet. Love video games and anime. The future is bright.",
         "socials": [
           {
-            "label": "X/Twitter",
-            "url": "https://x.com/harax3x?s=20"
+            "label": "Twitch",
+            "url": "https://www.twitch.tv/ylrets"
           },
           {
-            "label": "Twitch",
-            "url": "https://www.twitch.tv/haraow"
+            "label": "X/Twitter",
+            "url": "https://x.com/ylretS"
           },
           {
             "label": "YouTube",
-            "url": "https://www.youtube.com/@haraow"
+            "url": "https://www.youtube.com/@ylretS"
           }
         ],
         "signature": {
           "name": "Tracer",
           "image": "assets/uploads/Icon-Tracer.webp"
         },
-        "image": "assets/uploads/hara-pfp.jpg"
+        "image": "assets/uploads/sterly-pfp.png"
       },
       {
-        "id": "overwatch-team4-lanni",
-        "name": "Lanni",
+        "id": "overwatch-team5-pepper",
+        "name": "Pepper",
         "role": "Support",
-        "introduction": "Hi I'm Lanni! I love my funky little main support characters in overwatch, but I fell in love with Lucio over all the others. Something about the wallriding and movement just causes a neuron activation, you will be finding me forcing my team to play for our Lucio rollout on Lijiang tower... ",
-        "socials": [
-          {
-            "label": "X/Twitter",
-            "url": "https://x.com/Sadgelanni?s=20"
-          },
-          {
-            "label": "Twitch",
-            "url": "https://www.twitch.tv/lannif"
-          }
-        ],
+        "introduction": "I'm just here to compete and have fun with my teammates. I'm hopeful that we will be able to perform to the level that we desire. : )",
+        "socials": [],
         "signature": {
           "name": "Lucio",
           "image": "assets/uploads/Lucio.webp"
         },
-        "image": "assets/uploads/lanni-pfp.png"
+        "image": "assets/uploads/pepper-pfp.JPG"
       },
       {
-        "id": "overwatch-team4-hideki",
-        "name": "Hideki",
-        "role": "Support",
-        "introduction": "I am an Indian flex support currently playing for Zodiac Goats. I like winning.",
-        "socials": [
-          {
-            "label": "X/Twitter",
-            "url": "https://x.com/pucksok?s=20"
-          },
-          {
-            "label": "Twitch",
-            "url": "https://www.twitch.tv/rungori"
-          }
-        ],
-        "signature": {
-          "name": "Baptiste",
-          "image": "assets/uploads/Icon-Baptiste.webp"
-        },
-        "image": "assets/uploads/hideki-pfp.png"
-      },
-      {
-        "id": "sauce",
-        "name": "sauce",
+        "id": "overwatch-team5-lotus",
+        "name": "Lotus",
         "role": "Damage",
-        "image": "assets/uploads/sauce-pfp.png",
-        "introduction": "hitscan player for goats, aim trainer gamer and professional video editor. i make clipdumps sometimes.",
+        "introduction": "Former Collegiate Hitscan DPS for Binghamton University and Team India Reserve. Looking to prove myself in expert",
         "socials": [
           {
             "label": "X/Twitter",
-            "url": "https://www.x.com/sauceboyee"
-          },
-          {
-            "label": "Youtube",
-            "url": "https://www.youtube.com/@sauceboye"
+            "url": "https://x.com/sparten2360"
           }
         ],
         "signature": {
           "name": "Sojourn",
           "image": "assets/uploads/icon-sojourn.webp"
-        }
+        },
+        "image": "assets/uploads/lotus-pfp.png"
       }
     ]
-  },
-  {
-    "page": "teams/overwatch-team5.html",
-    "name": "Monkeys",
-    "game": "Overwatch",
-    "players": []
   },
   {
     "page": "teams/valorant-team1.html",

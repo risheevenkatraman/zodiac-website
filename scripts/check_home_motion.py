@@ -1,25 +1,12 @@
 """Check the exported home constellation in Edge: build first, then run with Playwright."""
 
-import functools
-import threading
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
-from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-ROOT = Path(__file__).resolve().parents[1]
+from browser_support import ROOT, start_export_server, stop_export_server
 
 
-class QuietHandler(SimpleHTTPRequestHandler):
-    def log_message(self, *args):
-        pass
-
-
-server = ThreadingHTTPServer(
-    ('127.0.0.1', 0), functools.partial(QuietHandler, directory=str(ROOT / 'out'))
-)
-threading.Thread(target=server.serve_forever, daemon=True).start()
-base = f'http://127.0.0.1:{server.server_port}'
+server, base = start_export_server()
 
 SCROLL_TO_TEAMS = """() => window.scrollTo({
     top: scrollY + document.querySelector('.home-team-chart').getBoundingClientRect().top - 100,
@@ -164,4 +151,4 @@ try:
         assert not errors, errors
         browser.close()
 finally:
-    server.shutdown()
+    stop_export_server(server)

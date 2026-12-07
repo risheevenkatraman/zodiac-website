@@ -24,7 +24,24 @@ const teams = [
     ry: 18,
   },
   { name: 'Piggies', route: 'overwatch-team2', color: '#f83088', x: 617, y: 363, rx: 37, ry: 37 },
-  { name: 'Goats', route: 'overwatch-team4', color: '#aebfd9', x: 289, y: 371, rx: 36, ry: 43 },
+  {
+    name: 'Zodiac Stallions',
+    route: 'overwatch-stallions',
+    color: '#cb8049',
+    x: 266,
+    y: 280,
+    rx: 36,
+    ry: 43,
+  },
+  {
+    name: 'Zodiac Snakes',
+    route: 'valorant-snakes',
+    color: '#0ac68b',
+    x: 638,
+    y: 280,
+    rx: 36,
+    ry: 44,
+  },
   {
     name: 'Monkeys',
     route: 'overwatch-team5',
@@ -83,7 +100,6 @@ points.forEach(([x, y, r, logo, dragonOpacity], i) => {
     : central
       ? undefined
       : teams.slice(2).find((t) => ((x - t.x) / t.rx) ** 2 + ((y - t.y) / t.ry) ** 2 < 1.25);
-  const goat = animal?.name === 'Goats';
   if (central) {
     const [cx, cy] = sampleCell(x, y);
     const edge = [
@@ -94,17 +110,16 @@ points.forEach(([x, y, r, logo, dragonOpacity], i) => {
     ].some(([dx, dy]) => !occupied.has(`${cx + dx},${cy + dy}`));
     if (starNoise(x, y, 491) > (edge ? 0.72 : 0.22)) return;
   }
-  const color = goat
-    ? 'url(#home-goat-silver)'
-    : animal?.color ||
-      (central ? 'url(#home-logo-purple)' : ['#b78adf', '#f8f5ff', '#d9c7f1'][i % 3]);
+  const color =
+    animal?.color ||
+    (central ? 'url(#home-logo-purple)' : ['#b78adf', '#f8f5ff', '#d9c7f1'][i % 3]);
   const size = starNoise(x, y, 17);
   const cell = `${Math.floor(x / 12)},${Math.floor(y / 12)}`;
   const anchor = size > 0.985 && !anchorCells.has(cell);
   if (anchor) anchorCells.add(cell);
   // Fine tracing stars retain the silhouettes; a few larger stars add depth.
   r = anchor ? 1.15 + starNoise(x, y, 83) * 0.35 : 0.35 + size * 0.4;
-  if (goat) r *= 1.15;
+
   const opacity = dragonOpacity ?? (anchor ? 1 : size < 0.3 ? 0.4 : size < 0.7 ? 0.65 : 0.85);
   const key = `${color}|${opacity}|${animal?.route || (central ? 'flagship' : 'unassigned')}`;
   // Scatter each animation group across the artwork so individual stars
@@ -137,18 +152,6 @@ function TeamStarLayer({ paths, index }: { paths: Record<string, string>; index:
             <stop stopColor="#783ddb" />
             <stop offset="0.5" stopColor="#ad69eb" />
             <stop offset="1" stopColor="#d2a0ff" />
-          </linearGradient>
-          <linearGradient
-            id={`home-goat-silver-${index}`}
-            gradientUnits="userSpaceOnUse"
-            x1="265"
-            y1="335"
-            x2="315"
-            y2="410"
-          >
-            <stop stopColor="#8195b5" />
-            <stop offset="0.45" stopColor="#e1e8f4" />
-            <stop offset="1" stopColor="#8d9eb9" />
           </linearGradient>
         </defs>
         {Object.entries(paths).map(([key, d]) => {

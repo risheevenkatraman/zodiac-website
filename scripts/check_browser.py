@@ -1,25 +1,13 @@
 """Optional browser smoke check: pip install playwright, with Microsoft Edge installed."""
-import functools
 import json
 import os
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
-from pathlib import Path
-import threading
 
 from playwright.sync_api import sync_playwright
 
-ROOT = Path(__file__).resolve().parents[1]
+from browser_support import ROOT, start_export_server, stop_export_server
 
 
-class QuietHandler(SimpleHTTPRequestHandler):
-    def log_message(self, *args):
-        pass
-
-
-server = ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(QuietHandler, directory=str(ROOT / 'out')))
-thread = threading.Thread(target=server.serve_forever, daemon=True)
-thread.start()
-base = os.environ.get('ZODIAC_TEST_URL', f'http://127.0.0.1:{server.server_port}')
+server, base = start_export_server()
 try:
     with sync_playwright() as p:
         browser = p.chromium.launch(channel='msedge', headless=True)
@@ -72,5 +60,4 @@ try:
         print('Browser checks passed: launch state, mobile layout, account tier, discount redemption, and Decap editor login.')
         browser.close()
 finally:
-    server.shutdown()
-    server.server_close()
+    stop_export_server(server)

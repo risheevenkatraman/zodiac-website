@@ -2,15 +2,7 @@
 import type { ReactNode } from 'react';
 import { useEffect, useRef } from 'react';
 
-export default function Constellation({
-  house,
-  children,
-  variant = 'team',
-}: {
-  house: string;
-  children: ReactNode;
-  variant?: 'team' | 'hero' | 'tiers';
-}) {
+export default function Constellation({ house, children }: { house: string; children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const section = root.current;
@@ -29,41 +21,22 @@ export default function Constellation({
       clearTimeout(timer);
       cancelAnimationFrame(frame);
     };
-    const stars = section.querySelectorAll<HTMLElement | SVGElement>(
-      variant === 'team' ? '.team-star-cluster' : '.constellation-dust circle',
-    );
+    const stars = section.querySelectorAll<HTMLElement | SVGElement>('.team-star-cluster');
     const play = () => {
       finish();
       if (media.matches || disposed) return;
       started = true;
       stars.forEach((star, index) => {
-        if (variant === 'team') {
-          const angle = (index * Math.PI * 2) / stars.length;
-          // HTML layers use percentages equivalent to 320 SVG units at any size.
-          star.style.setProperty(
-            '--star-x',
-            `${((Math.cos(angle) * 320 * 100) / 900).toFixed(3)}%`,
-          );
-          star.style.setProperty(
-            '--star-y',
-            `${((Math.sin(angle) * 320 * 100) / 560).toFixed(3)}%`,
-          );
-          star.style.setProperty('--star-delay', `${120 + (index % 4) * 30}ms`);
-          return;
-        }
-        const x = Number(star.getAttribute('cx'));
-        const y = Number(star.getAttribute('cy'));
-        star.style.setProperty(
-          '--star-delay',
-          `${Math.round(Math.hypot(x - 450, y - 280) * 4 + (index % 7) * 60)}ms`,
-        );
-        star.style.setProperty('--star-x', `${((index % 9) - 4) * 7}px`);
-        star.style.setProperty('--star-y', `${((index % 7) - 3) * 7}px`);
+        const angle = (index * Math.PI * 2) / stars.length;
+        // HTML layers use percentages equivalent to 320 SVG units at any size.
+        star.style.setProperty('--star-x', `${((Math.cos(angle) * 320 * 100) / 900).toFixed(3)}%`);
+        star.style.setProperty('--star-y', `${((Math.sin(angle) * 320 * 100) / 560).toFixed(3)}%`);
+        star.style.setProperty('--star-delay', `${120 + (index % 4) * 30}ms`);
       });
       // CSS starts from backwards-filled keyframes; no forced layout is needed.
       frame = requestAnimationFrame(() => {
         section.classList.add('is-forming');
-        timer = setTimeout(finish, variant === 'team' ? 3400 : 4200);
+        timer = setTimeout(finish, 3400);
       });
     };
     const observer = new IntersectionObserver(
@@ -92,16 +65,12 @@ export default function Constellation({
         event.target instanceof Element ? event.target.closest<HTMLElement>('[data-player]') : null;
       const id = target?.dataset.player;
       for (const item of main.querySelectorAll<HTMLElement | SVGElement>('[data-player]')) {
-        item.classList.toggle(
-          item.classList.contains('roster-card') ? 'constellation-active' : 'is-active',
-          Boolean(id) && item.dataset.player === id,
-        );
+        item.classList.toggle('is-active', Boolean(id) && item.dataset.player === id);
       }
       if (event.type === 'focusin' && target?.classList.contains('star-label')) finish();
     };
     const clear = () => {
-      for (const item of main.querySelectorAll('.is-active, .constellation-active'))
-        item.classList.remove('is-active', 'constellation-active');
+      for (const item of main.querySelectorAll('.is-active')) item.classList.remove('is-active');
     };
     main.addEventListener('pointerover', highlight);
     main.addEventListener('focusin', highlight);
@@ -119,22 +88,15 @@ export default function Constellation({
       main.removeEventListener('focusout', clear);
       media.removeEventListener('change', configure);
     };
-  }, [house, variant]);
-  const Tag = variant === 'team' ? 'section' : 'div';
+  }, [house]);
   return (
-    <Tag
+    <section
       ref={root}
-      className={
-        variant === 'hero'
-          ? 'hero-art hero-constellation'
-          : variant === 'tiers'
-            ? 'tier-constellation'
-            : 'team-constellation'
-      }
+      className="team-constellation"
       data-house={house}
-      aria-labelledby={variant === 'team' ? 'constellation-heading' : undefined}
+      aria-labelledby="constellation-heading"
     >
       {children}
-    </Tag>
+    </section>
   );
 }

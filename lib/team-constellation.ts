@@ -6,7 +6,8 @@ import contours from '../assets/constellations/contours.json';
 const houses: Record<string, [keyof typeof points, string]> = {
   Zodiac: ['zodiac', 'The flagship constellation'],
   Piggies: ['pig', 'House of the Pig'],
-  Goats: ['goat', 'House of the Goat'],
+  'Zodiac Snakes': ['snake', 'House of the Snake'],
+  'Zodiac Stallions': ['stallion', 'House of the Stallion'],
   Monkeys: ['monkey', 'House of the Monkey'],
   Dragons: ['dragon', 'House of the Dragon'],
 };
@@ -68,7 +69,8 @@ export const dragonStars = spacedStars(
 // Runs in a Server Component at build time; artwork and roster geometry stay off the client.
 export function teamConstellation(team: Team) {
   const [shape, house] = houses[team.name];
-  const cloud = points[shape];
+  const custom = shape === 'snake' || shape === 'stallion' ? points[shape] : undefined;
+  const cloud = custom ?? points[shape as keyof typeof points];
   const anchors = [cloud.reduce((best, point) => (point[1] < best[1] ? point : best))];
   while (anchors.length < Math.max(35, team.players.length)) {
     let farthest = cloud[0];
@@ -125,9 +127,10 @@ export function teamConstellation(team: Team) {
     Number((bannerShape ? 0.6 + ((r - 0.5) / 1.3) ** 2 * 1.45 : r * 1.15).toFixed(2)),
     Number((0.55 + (i % 6) / 12).toFixed(2)),
   ]);
-  const detail = outlineStars(contours[shape]);
-  const stars =
-    shape === 'dragon'
+  const detail = custom ? [] : outlineStars(contours[shape as keyof typeof contours]);
+  const stars = custom
+    ? { dust: custom, detail: [] }
+    : shape === 'dragon'
       ? { dust: dragonStars, detail: [] }
       : bannerShape
         ? spacedStars(dust, detail)

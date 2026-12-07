@@ -9,8 +9,7 @@ body {
 }
 .site-page :is(h1, h2, h3, h4),
 .site-page .hero h1,
-.site-page .commerce-hero .commerce-hero-copy h1,
-.site-page .inline-profile .player-header h2 {
+.site-page .commerce-hero .commerce-hero-copy h1 {
   font-family: var(--font-display);
   font-weight: 400;
   font-style: normal;
@@ -55,9 +54,7 @@ body {
   letter-spacing: inherit;
 }
 .site-page .team-header h1,
-.site-page .home-team-grid h3,
-.site-page .team-card h4,
-.site-page .inline-profile .player-header h2 {
+.site-page .team-card h4 {
   font-size: clamp(1.75rem, 3.2vw, 2.6rem);
 }
 .site-page :is(h3, h4),
@@ -68,7 +65,6 @@ body {
   font-size: 1.25rem;
 }
 .site-page .staff-accordion-name,
-.site-page .roster-card h4,
 .site-page .schedule-story h3 {
   font-family: var(--font-body);
   font-size: 1rem;
@@ -93,12 +89,9 @@ body {
     .eyebrow,
     .text-link,
     .shop-link,
-    .profile-link,
     .role,
     .staff-accordion-role,
-    .team-game,
     .hero-footnote,
-    .hero-bottom,
     .tier-brand,
     .schedule-date
   ) {
